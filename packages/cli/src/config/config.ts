@@ -421,7 +421,10 @@ export async function loadCliConfig(
   // TODO(b/343434939): This is a bit of a hack. The contextFileName should ideally be passed
   // directly to the Config constructor in core, and have core handle setGeminiMdFilename.
   // However, loadHierarchicalGeminiMemory is called *before* createServerConfig.
-  if (settings.context?.fileName) {
+  if (argv.experimentalAcp) {
+    // In ACP mode (co-worker), use a separate config file to avoid conflicts with IDE rules
+    setServerGeminiMdFilename('COWORKER.md');
+  } else if (settings.context?.fileName) {
     setServerGeminiMdFilename(settings.context.fileName);
   } else {
     // Reset to default if not provided in settings.
